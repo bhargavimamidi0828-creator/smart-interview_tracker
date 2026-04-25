@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<button onclick="toggleDark()">🌙</button>
+<a href="/logout">Logout</a>
+
+<h1>Dashboard</h1>
+<h2 id="greeting"></h2>
+<h3 id="productivity"></h3>
+
+<div class="card">
+<h3>🔥 Streak: {{streak}} days</h3>
+<h3>📅 This Week: {{this_week}}</h3>
+<h3>📊 Last Week: {{last_week}}</h3>
+<h3>📈 Improvement: {{improvement}}%</h3>
+<h3>🤖 Suggestion: {{suggestion}}</h3>
+</div>
+
+<a href="/add"><button>Add Progress</button></a>
+
+<canvas id="chart"></canvas>
+
+<script>
+let topics = {{topics | tojson | safe}};
+let values = {{values | tojson | safe}};
+
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: topics,
+        datasets: [{
+            label: "Questions Solved",
+            data: values
+        }]
+    }
+});
+</script>
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
